@@ -1,3 +1,12 @@
 spring:
   application:
     name: no-rollback
+  datasource:
+    url: jdbc:postgresql://localhost:5433/db_transaction_practice
+    username: postgres
+    password: postgres
+  jpa:
+    open-in-view: false      # session closes after the service method
+    show-sql: true           # students can see every query
+    hibernate:
+      ddl-auto: update       # creates tables, keeps the data
