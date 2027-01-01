@@ -16,6 +16,7 @@ public class AccountTransferService {
     //Fix: the caller uses this bean through the Spring proxy.
     //What will happen: a transaction starts, and the error rolls back the debit.
     //Result: Priya 50,000, Amit 50,000.
+    //@Transactional rolls back for RuntimeException and Error, but commits for a checked exception.
     @Transactional
     public void transfer() {
         Account priya = accountRepository.findByName("Priya");
