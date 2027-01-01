@@ -34,4 +34,24 @@ public class TransferService {
     private void failPayment() throws PaymentFailedException {
         throw new PaymentFailedException("Payment failed after the debit");
     }
+
+    // ===== FIX: rollbackFor =====
+
+    //Scenario: the same transfer, with the same checked exception.
+    //Fix: rollbackFor tells Spring to roll back for this exception too.
+    //What will happen: the error leaves the method, and Spring rolls back.
+    //Result: Priya 50,000, Amit 50,000.
+    @Transactional(rollbackFor = PaymentFailedException.class)
+    public void transferWithRollbackFor() throws PaymentFailedException {
+        Account priya = accountRepository.findByName("Priya");
+        priya.setBalance(priya.getBalance() - 10000);
+        accountRepository.save(priya);
+
+        failPayment();
+
+        Account amit = accountRepository.findByName("Amit");
+        amit.setBalance(amit.getBalance() + 10000);
+        accountRepository.save(amit);
+    }
+
 }

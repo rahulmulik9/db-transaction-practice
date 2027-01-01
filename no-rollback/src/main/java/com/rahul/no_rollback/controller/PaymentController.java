@@ -20,4 +20,11 @@ public class PaymentController {
     public TransferResponse problem() {
         return paymentService.createCheckedExceptionProblem();
     }
+
+    // URL: http://localhost:8080/checked-exception/fix/rollback-for
+    // Reply: {"error":"Payment failed after the debit","priyaBalance":50000,"amitBalance":50000}
+    @GetMapping("/fix/rollback-for")
+    public TransferResponse fixWithRollbackFor() {
+        return paymentService.fixCheckedExceptionWithRollbackFor();
+    }
 }

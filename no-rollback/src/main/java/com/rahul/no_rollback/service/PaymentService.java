@@ -31,6 +31,24 @@ public class PaymentService {
         return new TransferResponse(error, getBalance("Priya"), getBalance("Amit"));
     }
 
+    //Scenario: the same steps as the problem.
+    //Fix: call transferWithRollbackFor().
+    //What will happen: the transaction is rolled back.
+    //Result: the error is returned, and no money moves.
+    public TransferResponse fixCheckedExceptionWithRollbackFor() {
+        setBalance("Priya", 50000);
+        setBalance("Amit", 50000);
+
+        String error = null;
+        try {
+            transferService.transferWithRollbackFor();
+        } catch (PaymentFailedException e) {
+            error = e.getMessage();
+        }
+
+        return new TransferResponse(error, getBalance("Priya"), getBalance("Amit"));
+    }
+
     private Integer getBalance(String name) {
         return accountRepository.findByName(name).getBalance();
     }
