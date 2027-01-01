@@ -9,10 +9,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class SelfInvocationService {
+public class AccountService {
 
     private final AccountRepository accountRepository;
-    private final SelfInvocationTransferService transferService;
+    private final AccountTransferService accountTransferService;
 
     private Integer getBalance(String name) {
         return accountRepository.findByName(name).getBalance();
@@ -72,7 +72,7 @@ public class SelfInvocationService {
 
         String error = null;
         try {
-            transferService.transfer();
+            accountTransferService.transfer();
         } catch (RuntimeException e) {
             error = e.getMessage();
         }
